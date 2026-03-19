@@ -1,0 +1,372 @@
+{
+  "version": "0.1",
+  "packages": {
+    "@anthropic/mcp-server-filesystem": {
+      "latest": "0.6.2",
+      "versions": {
+        "0.6.2": {
+          "card": {
+            "mcpr": "0.1",
+            "name": "@anthropic/mcp-server-filesystem",
+            "version": "0.6.2",
+            "title": "Filesystem MCP Server",
+            "description": "MCP server for secure local filesystem access with configurable allowed directories",
+            "author": { "name": "Anthropic", "github": "modelcontextprotocol" },
+            "category": "file-system",
+            "tags": ["filesystem", "files", "directories", "read", "write"],
+            "capabilities": {
+              "tools": [
+                { "name": "read_file", "description": "Read complete contents of a file" },
+                { "name": "write_file", "description": "Create or overwrite a file" },
+                { "name": "list_directory", "description": "List directory contents with type info" },
+                { "name": "search_files", "description": "Recursively search for files matching a pattern" },
+                { "name": "move_file", "description": "Move or rename files and directories" }
+              ]
+            },
+            "runtime": {
+              "transport": "stdio",
+              "install": "npx -y @modelcontextprotocol/server-filesystem",
+              "config": {
+                "ALLOWED_DIRS": { "type": "string", "required": true, "description": "Comma-separated list of allowed directories" }
+              }
+            },
+            "source": {
+              "repo": "https://github.com/modelcontextprotocol/servers",
+              "license": "MIT"
+            }
+          },
+          "publishedAt": "2025-12-01T00:00:00.000Z"
+        }
+      },
+      "stats": { "downloads": 52400, "rating": 4.8, "ratingCount": 312 }
+    },
+    "@anthropic/mcp-server-github": {
+      "latest": "0.6.2",
+      "versions": {
+        "0.6.2": {
+          "card": {
+            "mcpr": "0.1",
+            "name": "@anthropic/mcp-server-github",
+            "version": "0.6.2",
+            "title": "GitHub MCP Server",
+            "description": "MCP server for GitHub API — repositories, issues, pull requests, and code search",
+            "author": { "name": "Anthropic", "github": "modelcontextprotocol" },
+            "category": "dev-tools",
+            "tags": ["github", "git", "issues", "pull-requests", "code-search"],
+            "capabilities": {
+              "tools": [
+                { "name": "search_repositories", "description": "Search GitHub repositories" },
+                { "name": "create_issue", "description": "Create a new issue in a repository" },
+                { "name": "create_pull_request", "description": "Create a new pull request" },
+                { "name": "get_file_contents", "description": "Get contents of a file from a repository" },
+                { "name": "search_code", "description": "Search code across GitHub repositories" }
+              ]
+            },
+            "runtime": {
+              "transport": "stdio",
+              "install": "npx -y @modelcontextprotocol/server-github",
+              "config": {
+                "GITHUB_TOKEN": { "type": "string", "required": true, "secret": true, "description": "GitHub personal access token" }
+              }
+            },
+            "source": {
+              "repo": "https://github.com/modelcontextprotocol/servers",
+              "license": "MIT"
+            }
+          },
+          "publishedAt": "2025-12-01T00:00:00.000Z"
+        }
+      },
+      "stats": { "downloads": 41200, "rating": 4.7, "ratingCount": 256 }
+    },
+    "@anthropic/mcp-server-slack": {
+      "latest": "0.6.2",
+      "versions": {
+        "0.6.2": {
+          "card": {
+            "mcpr": "0.1",
+            "name": "@anthropic/mcp-server-slack",
+            "version": "0.6.2",
+            "title": "Slack MCP Server",
+            "description": "MCP server for Slack workspace interaction — channels, messages, and users",
+            "author": { "name": "Anthropic", "github": "modelcontextprotocol" },
+            "category": "communication",
+            "tags": ["slack", "messaging", "channels", "workspace"],
+            "capabilities": {
+              "tools": [
+                { "name": "list_channels", "description": "List available Slack channels" },
+                { "name": "post_message", "description": "Post a message to a channel" },
+                { "name": "get_channel_history", "description": "Get recent messages from a channel" },
+                { "name": "search_messages", "description": "Search messages across channels" }
+              ]
+            },
+            "runtime": {
+              "transport": "stdio",
+              "install": "npx -y @modelcontextprotocol/server-slack",
+              "config": {
+                "SLACK_BOT_TOKEN": { "type": "string", "required": true, "secret": true, "description": "Slack bot OAuth token" },
+                "SLACK_TEAM_ID": { "type": "string", "required": true, "description": "Slack workspace team ID" }
+              }
+            },
+            "source": {
+              "repo": "https://github.com/modelcontextprotocol/servers",
+              "license": "MIT"
+            }
+          },
+          "publishedAt": "2025-12-01T00:00:00.000Z"
+        }
+      },
+      "stats": { "downloads": 28700, "rating": 4.5, "ratingCount": 178 }
+    },
+    "@anthropic/mcp-server-fetch": {
+      "latest": "0.6.2",
+      "versions": {
+        "0.6.2": {
+          "card": {
+            "mcpr": "0.1",
+            "name": "@anthropic/mcp-server-fetch",
+            "version": "0.6.2",
+            "title": "Fetch MCP Server",
+            "description": "MCP server for fetching web content — retrieve and convert web pages to markdown",
+            "author": { "name": "Anthropic", "github": "modelcontextprotocol" },
+            "category": "search",
+            "tags": ["fetch", "web", "http", "scraping", "markdown"],
+            "capabilities": {
+              "tools": [
+                { "name": "fetch", "description": "Fetch a URL and return content as markdown" }
+              ]
+            },
+            "runtime": {
+              "transport": "stdio",
+              "install": "uvx mcp-server-fetch"
+            },
+            "source": {
+              "repo": "https://github.com/modelcontextprotocol/servers",
+              "license": "MIT"
+            }
+          },
+          "publishedAt": "2025-12-01T00:00:00.000Z"
+        }
+      },
+      "stats": { "downloads": 38500, "rating": 4.6, "ratingCount": 224 }
+    },
+    "@anthropic/mcp-server-memory": {
+      "latest": "0.6.2",
+      "versions": {
+        "0.6.2": {
+          "card": {
+            "mcpr": "0.1",
+            "name": "@anthropic/mcp-server-memory",
+            "version": "0.6.2",
+            "title": "Memory MCP Server",
+            "description": "MCP server for persistent memory using a knowledge graph with entities and relations",
+            "author": { "name": "Anthropic", "github": "modelcontextprotocol" },
+            "category": "data",
+            "tags": ["memory", "knowledge-graph", "entities", "persistence"],
+            "capabilities": {
+              "tools": [
+                { "name": "create_entities", "description": "Create new entities in the knowledge graph" },
+                { "name": "create_relations", "description": "Create relations between entities" },
+                { "name": "search_nodes", "description": "Search for entities by name or type" },
+                { "name": "read_graph", "description": "Read the entire knowledge graph" }
+              ]
+            },
+            "runtime": {
+              "transport": "stdio",
+              "install": "npx -y @modelcontextprotocol/server-memory"
+            },
+            "source": {
+              "repo": "https://github.com/modelcontextprotocol/servers",
+              "license": "MIT"
+            }
+          },
+          "publishedAt": "2025-12-01T00:00:00.000Z"
+        }
+      },
+      "stats": { "downloads": 31200, "rating": 4.4, "ratingCount": 189 }
+    },
+    "@anthropic/mcp-server-puppeteer": {
+      "latest": "0.6.2",
+      "versions": {
+        "0.6.2": {
+          "card": {
+            "mcpr": "0.1",
+            "name": "@anthropic/mcp-server-puppeteer",
+            "version": "0.6.2",
+            "title": "Puppeteer MCP Server",
+            "description": "MCP server for browser automation — navigate, screenshot, click, and interact with web pages",
+            "author": { "name": "Anthropic", "github": "modelcontextprotocol" },
+            "category": "dev-tools",
+            "tags": ["browser", "automation", "puppeteer", "screenshot", "testing"],
+            "capabilities": {
+              "tools": [
+                { "name": "navigate", "description": "Navigate to a URL in the browser" },
+                { "name": "screenshot", "description": "Take a screenshot of the current page" },
+                { "name": "click", "description": "Click an element on the page" },
+                { "name": "fill", "description": "Fill in a form field" },
+                { "name": "evaluate", "description": "Execute JavaScript in the browser" }
+              ]
+            },
+            "runtime": {
+              "transport": "stdio",
+              "install": "npx -y @modelcontextprotocol/server-puppeteer"
+            },
+            "source": {
+              "repo": "https://github.com/modelcontextprotocol/servers",
+              "license": "MIT"
+            }
+          },
+          "publishedAt": "2025-12-01T00:00:00.000Z"
+        }
+      },
+      "stats": { "downloads": 22300, "rating": 4.3, "ratingCount": 145 }
+    },
+    "@anthropic/mcp-server-sqlite": {
+      "latest": "0.6.2",
+      "versions": {
+        "0.6.2": {
+          "card": {
+            "mcpr": "0.1",
+            "name": "@anthropic/mcp-server-sqlite",
+            "version": "0.6.2",
+            "title": "SQLite MCP Server",
+            "description": "MCP server for SQLite database interaction — query, schema inspection, and data analysis",
+            "author": { "name": "Anthropic", "github": "modelcontextprotocol" },
+            "category": "data",
+            "tags": ["sqlite", "database", "sql", "query", "analytics"],
+            "capabilities": {
+              "tools": [
+                { "name": "read_query", "description": "Execute a SELECT query on the database" },
+                { "name": "write_query", "description": "Execute an INSERT/UPDATE/DELETE query" },
+                { "name": "list_tables", "description": "List all tables in the database" },
+                { "name": "describe_table", "description": "Show table schema and columns" }
+              ]
+            },
+            "runtime": {
+              "transport": "stdio",
+              "install": "uvx mcp-server-sqlite",
+              "config": {
+                "DB_PATH": { "type": "string", "required": true, "description": "Path to SQLite database file" }
+              }
+            },
+            "source": {
+              "repo": "https://github.com/modelcontextprotocol/servers",
+              "license": "MIT"
+            }
+          },
+          "publishedAt": "2025-12-01T00:00:00.000Z"
+        }
+      },
+      "stats": { "downloads": 19800, "rating": 4.5, "ratingCount": 132 }
+    },
+    "@anthropic/mcp-server-brave-search": {
+      "latest": "0.6.2",
+      "versions": {
+        "0.6.2": {
+          "card": {
+            "mcpr": "0.1",
+            "name": "@anthropic/mcp-server-brave-search",
+            "version": "0.6.2",
+            "title": "Brave Search MCP Server",
+            "description": "MCP server for web search via Brave Search API — web and local search",
+            "author": { "name": "Anthropic", "github": "modelcontextprotocol" },
+            "category": "search",
+            "tags": ["search", "brave", "web-search", "local-search"],
+            "capabilities": {
+              "tools": [
+                { "name": "brave_web_search", "description": "Search the web using Brave Search" },
+                { "name": "brave_local_search", "description": "Search for local businesses and places" }
+              ]
+            },
+            "runtime": {
+              "transport": "stdio",
+              "install": "npx -y @modelcontextprotocol/server-brave-search",
+              "config": {
+                "BRAVE_API_KEY": { "type": "string", "required": true, "secret": true, "description": "Brave Search API key" }
+              }
+            },
+            "source": {
+              "repo": "https://github.com/modelcontextprotocol/servers",
+              "license": "MIT"
+            }
+          },
+          "publishedAt": "2025-12-01T00:00:00.000Z"
+        }
+      },
+      "stats": { "downloads": 25600, "rating": 4.6, "ratingCount": 167 }
+    },
+    "@anthropic/mcp-server-google-maps": {
+      "latest": "0.6.2",
+      "versions": {
+        "0.6.2": {
+          "card": {
+            "mcpr": "0.1",
+            "name": "@anthropic/mcp-server-google-maps",
+            "version": "0.6.2",
+            "title": "Google Maps MCP Server",
+            "description": "MCP server for Google Maps API — geocoding, directions, place search, and elevation",
+            "author": { "name": "Anthropic", "github": "modelcontextprotocol" },
+            "category": "data",
+            "tags": ["maps", "google-maps", "geocoding", "directions", "places"],
+            "capabilities": {
+              "tools": [
+                { "name": "geocode", "description": "Convert address to coordinates" },
+                { "name": "reverse_geocode", "description": "Convert coordinates to address" },
+                { "name": "search_places", "description": "Search for nearby places" },
+                { "name": "get_directions", "description": "Get directions between two points" }
+              ]
+            },
+            "runtime": {
+              "transport": "stdio",
+              "install": "npx -y @modelcontextprotocol/server-google-maps",
+              "config": {
+                "GOOGLE_MAPS_API_KEY": { "type": "string", "required": true, "secret": true, "description": "Google Maps API key" }
+              }
+            },
+            "source": {
+              "repo": "https://github.com/modelcontextprotocol/servers",
+              "license": "MIT"
+            }
+          },
+          "publishedAt": "2025-12-01T00:00:00.000Z"
+        }
+      },
+      "stats": { "downloads": 15400, "rating": 4.4, "ratingCount": 98 }
+    },
+    "@anthropic/mcp-server-everything": {
+      "latest": "0.6.2",
+      "versions": {
+        "0.6.2": {
+          "card": {
+            "mcpr": "0.1",
+            "name": "@anthropic/mcp-server-everything",
+            "version": "0.6.2",
+            "title": "Everything MCP Server",
+            "description": "MCP reference server exercising all MCP features — tools, resources, prompts, sampling, and logging",
+            "author": { "name": "Anthropic", "github": "modelcontextprotocol" },
+            "category": "dev-tools",
+            "tags": ["reference", "testing", "debug", "example"],
+            "capabilities": {
+              "tools": [
+                { "name": "echo", "description": "Echo back the provided message" },
+                { "name": "add", "description": "Add two numbers together" },
+                { "name": "longRunningOperation", "description": "Demonstrate progress notifications" },
+                { "name": "sampleLLM", "description": "Sample from an LLM via MCP sampling" }
+              ]
+            },
+            "runtime": {
+              "transport": "stdio",
+              "install": "npx -y @modelcontextprotocol/server-everything"
+            },
+            "source": {
+              "repo": "https://github.com/modelcontextprotocol/servers",
+              "license": "MIT"
+            }
+          },
+          "publishedAt": "2025-12-01T00:00:00.000Z"
+        }
+      },
+      "stats": { "downloads": 12100, "rating": 4.2, "ratingCount": 76 }
+    }
+  }
+}

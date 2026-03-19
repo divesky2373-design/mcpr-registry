@@ -1,0 +1,54 @@
+{
+  "name": "mcpr-registry",
+  "version": "0.1",
+  "description": "MCPR — MCP Server Registry. Machine-readable API for discovering and querying MCP servers.",
+  "endpoints": {
+    "index": {
+      "url": "https://raw.githubusercontent.com/divesky2373-design/mcpr-registry/main/index.json",
+      "description": "Full registry index with all packages, versions, and metadata",
+      "format": "application/json"
+    },
+    "api": {
+      "url": "https://raw.githubusercontent.com/divesky2373-design/mcpr-registry/main/api.json",
+      "description": "This file — structured API endpoint for agent discovery",
+      "format": "application/json"
+    }
+  },
+  "schema": {
+    "package": {
+      "fields": {
+        "name": "Unique package identifier (@scope/name)",
+        "latest": "Latest version string",
+        "versions": "Map of version -> { card, publishedAt }",
+        "stats": "{ downloads, rating, ratingCount }"
+      }
+    },
+    "card": {
+      "fields": {
+        "mcpr": "Protocol version",
+        "name": "Package name",
+        "version": "Semver version",
+        "title": "Human-readable title",
+        "description": "Package description",
+        "author": "{ name, github }",
+        "category": "One of: communication, data, dev-tools, file-system, search, finance, ai-model, physical, identity, other",
+        "tags": "Array of string tags",
+        "capabilities": "{ tools: [{ name, description }] }",
+        "runtime": "{ transport, install, config }",
+        "source": "{ repo, license }"
+      }
+    }
+  },
+  "queries": {
+    "list_all": "GET index.json → .packages",
+    "search_by_name": "GET index.json → filter .packages where name/title/description matches query",
+    "search_by_tag": "GET index.json → filter .packages where card.tags includes tag",
+    "search_by_category": "GET index.json → filter .packages where card.category equals category",
+    "get_package": "GET index.json → .packages[name]",
+    "get_stats": "GET index.json → count .packages, group by category"
+  },
+  "contribute": {
+    "method": "Pull request to https://github.com/divesky2373-design/mcpr-registry",
+    "instructions": "Add your package entry to index.json and submit a PR"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "mcpr": "0.1",
+  "name": "@mcpr/registry",
+  "version": "0.1.0",
+  "title": "MCPR Registry",
+  "description": "The MCP Server Registry — discover, search, and query MCP servers. This registry is itself an MCP Server, eating its own dogfood.",
+  "author": {
+    "name": "yy兄弟",
+    "github": "divesky2373-design",
+    "url": "https://erlich.fun"
+  },
+  "category": "search",
+  "tags": ["registry", "discovery", "mcp", "search", "index"],
+  "capabilities": {
+    "tools": [
+      {
+        "name": "search",
+        "description": "Search the MCP Server registry by keyword, tag, or category. Returns matching packages with metadata, install commands, and stats.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Free-text search query matching name, title, description, or tags"
+            },
+            "tag": {
+              "type": "string",
+              "description": "Filter by exact tag (e.g. 'github', 'database', 'search')"
+            },
+            "category": {
+              "type": "string",
+              "enum": ["communication", "data", "dev-tools", "file-system", "search", "finance", "ai-model", "physical", "identity", "other"],
+              "description": "Filter by category"
+            }
+          }
+        }
+      },
+      {
+        "name": "info",
+        "description": "Get detailed information about a specific MCP Server package — all versions, capabilities, install instructions, config schema, and stats.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Package name (e.g. '@anthropic/mcp-server-github')"
+            }
+          },
+          "required": ["name"]
+        }
+      }
+    ]
+  },
+  "runtime": {
+    "transport": "stdio",
+    "install": "npx -y @mcpr/registry-server"
+  },
+  "source": {
+    "repo": "https://github.com/divesky2373-design/mcpr-registry",
+    "license": "MIT"
+  }
+}
