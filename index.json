@@ -367,6 +367,39 @@
         }
       },
       "stats": { "downloads": 12100, "rating": 4.2, "ratingCount": 76 }
+    },
+    "com.xquik/mcp": {
+      "latest": "2.5.4",
+      "versions": {
+        "2.5.4": {
+          "card": {
+            "mcpr": "0.1",
+            "name": "com.xquik/mcp",
+            "version": "2.5.4",
+            "title": "Xquik MCP Server",
+            "description": "126 REST operations and 118 MCP operations through 2 tools. OAuth 2.1. Not affiliated with X Corp.",
+            "author": { "name": "Xquik", "github": "Xquik-dev" },
+            "category": "data",
+            "tags": ["x", "twitter", "social", "automation", "remote", "oauth"],
+            "capabilities": {
+              "tools": [
+                { "name": "explore", "description": "Search the Xquik API endpoint catalog." },
+                { "name": "xquik", "description": "Run authenticated Xquik API workflows through the MCP server." }
+              ]
+            },
+            "runtime": {
+              "transport": "streamable-http",
+              "install": "https://xquik.com/mcp"
+            },
+            "source": {
+              "repo": "https://github.com/Xquik-dev/x-twitter-scraper",
+              "license": "MIT"
+            }
+          },
+          "publishedAt": "2026-07-16T15:20:53.000Z"
+        }
+      },
+      "stats": { "downloads": 0, "rating": 0, "ratingCount": 0 }
     }
   }
 }
