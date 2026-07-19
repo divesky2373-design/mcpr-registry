@@ -13,6 +13,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
+import { searchPackages } from './search.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REMOTE_INDEX_URL = 'https://raw.githubusercontent.com/divesky2373-design/mcpr-registry/main/index.json';
@@ -36,55 +37,6 @@ async function loadIndex() {
   const data = await readFile(join(__dirname, 'index.json'), 'utf-8');
   cachedIndex = JSON.parse(data);
   return cachedIndex;
-}
-
-function searchPackages(index, { query, tag, category }) {
-  const results = [];
-
-  for (const [name, pkg] of Object.entries(index.packages)) {
-    const card = pkg.versions[pkg.latest]?.card;
-    if (!card) continue;
-
-    let match = false;
-
-    if (query) {
-      const q = query.toLowerCase();
-      match =
-        card.name.toLowerCase().includes(q) ||
-        card.title.toLowerCase().includes(q) ||
-        card.description.toLowerCase().includes(q) ||
-        (card.tags || []).some((t) => t.toLowerCase().includes(q));
-    }
-
-    if (tag) {
-      const cardTags = (card.tags || []).map((t) => t.toLowerCase());
-      match = cardTags.includes(tag.toLowerCase());
-    }
-
-    if (category) {
-      match = card.category === category;
-    }
-
-    if (!query && !tag && !category) match = true;
-
-    if (match) {
-      results.push({
-        name,
-        title: card.title,
-        description: card.description,
-        version: card.version,
-        category: card.category,
-        tags: card.tags,
-        install: card.runtime?.install,
-        transport: card.runtime?.transport,
-        tools: (card.capabilities?.tools || []).map((t) => t.name),
-        downloads: pkg.stats.downloads,
-        rating: pkg.stats.rating,
-      });
-    }
-  }
-
-  return results;
 }
 
 function getPackageInfo(index, name) {
