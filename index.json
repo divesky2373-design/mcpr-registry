@@ -1,6 +1,108 @@
 {
   "version": "0.1",
   "packages": {
+    "altworthy-mcp": {
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "card": {
+            "mcpr": "0.1",
+            "name": "altworthy-mcp",
+            "version": "1.0.0",
+            "title": "Altworthy MCP",
+            "description": "Find alternatives to Big Tech apps and compare ownership, pricing and licenses using dated sources. Ten lookup tools need no account. Submissions, corrections and status checks require OAuth.",
+            "author": {
+              "name": "Scheduled B.V.",
+              "url": "https://altworthy.com",
+              "github": "robertkeus"
+            },
+            "category": "search",
+            "tags": [
+              "software",
+              "alternatives",
+              "ownership",
+              "research"
+            ],
+            "capabilities": {
+              "tools": [
+                {
+                  "name": "find_alternatives",
+                  "description": "Find replacements for an app such as Gmail."
+                },
+                {
+                  "name": "search_products",
+                  "description": "Search products by name or filter."
+                },
+                {
+                  "name": "get_product",
+                  "description": "Look up a product and the sources behind its details."
+                },
+                {
+                  "name": "compare_products",
+                  "description": "Compare two to four products."
+                },
+                {
+                  "name": "get_owner",
+                  "description": "Check who owns a product and see dated sources."
+                },
+                {
+                  "name": "list_options",
+                  "description": "List options for filtering the directory."
+                },
+                {
+                  "name": "list_products",
+                  "description": "Browse products in the directory."
+                },
+                {
+                  "name": "list_companies",
+                  "description": "Find companies in the directory."
+                },
+                {
+                  "name": "get_company",
+                  "description": "Check a company and its products."
+                },
+                {
+                  "name": "submit_product",
+                  "description": "Submit a product for review with OAuth."
+                },
+                {
+                  "name": "get_submission",
+                  "description": "Check a submission with OAuth."
+                },
+                {
+                  "name": "list_work",
+                  "description": "List records that need review."
+                },
+                {
+                  "name": "propose_change",
+                  "description": "Suggest a correction with OAuth."
+                }
+              ]
+            },
+            "runtime": {
+              "transport": "streamable-http",
+              "install": "https://altworthy.com/mcp",
+              "config": {}
+            },
+            "source": {
+              "repo": "https://github.com/robertkeus/altworthy-mcp",
+              "license": "Proprietary",
+              "homepage": "https://altworthy.com/agents"
+            },
+            "trust": {
+              "openSource": false,
+              "verified": false
+            }
+          },
+          "publishedAt": "2026-12-28T16:42:57.10105Z"
+        }
+      },
+      "stats": {
+        "downloads": 0,
+        "rating": 0,
+        "ratingCount": 0
+      }
+    },
     "@anthropic/mcp-server-filesystem": {
       "latest": "0.6.2",
       "versions": {
